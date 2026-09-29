@@ -22,6 +22,7 @@ Markscope is the redesigned successor to bmSEARCH, a Chrome/Edge extension for f
 ## Inbox
 
 ## Notes
+- Source on GitHub: private repo `HecticMike/bmSEARCH-v2` (created 2026-09-29). Client documents, local databases, build output and z_Old are kept out by .gitignore.
 - Load: `chrome://extensions` or `edge://extensions` > Developer mode > Load unpacked > pick this `bmSEARCH-v2` folder.
 - Tests (no dependencies): `node --test tests/search-engine.test.js` from this folder.
 - Icons: `python icons/generate_icons.py` (needs Pillow).
