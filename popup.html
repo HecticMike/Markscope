@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Markscope</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="masthead">
+        <div class="identity">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" role="presentation">
+              <path class="mark-bookmark" d="M7.5 5.5h12v20.8l-6-3.8-6 3.8z" />
+              <circle class="mark-lens" cx="19.5" cy="12.5" r="5" />
+              <path class="mark-handle" d="m23.3 16.3 4.2 4.2" />
+            </svg>
+          </div>
+          <div>
+            <p class="eyebrow">Bookmark search</p>
+            <h1>Markscope</h1>
+          </div>
+        </div>
+        <div class="header-tools">
+          <span id="bookmark-count" class="count-pill" aria-label="Bookmark count">—</span>
+          <button id="manage-bookmarks" class="manage-button" type="button">Manage</button>
+        </div>
+      </header>
+
+      <section class="search-section" aria-label="Bookmark search">
+        <label class="sr-only" for="search">Search bookmarks</label>
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10.5" cy="10.5" r="6.5" />
+            <path d="m15.5 15.5 4.5 4.5" />
+          </svg>
+          <input
+            id="search"
+            type="search"
+            placeholder="Search title, site, or folder…"
+            autocomplete="off"
+            spellcheck="false"
+            aria-controls="results"
+            aria-autocomplete="list"
+            aria-expanded="false"
+          />
+          <button id="clear-search" class="clear-button" type="button" aria-label="Clear search" hidden>
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <path d="m6 6 8 8M14 6l-8 8" />
+            </svg>
+          </button>
+          <kbd class="key-hint">Ctrl K</kbd>
+        </div>
+      </section>
+
+      <div id="results-heading" class="results-heading" hidden>
+        <p id="status" role="status" aria-live="polite">Loading your library…</p>
+        <span id="result-count"></span>
+      </div>
+
+      <section id="results-region" class="results-region" aria-label="Search results" hidden>
+        <ul id="results" role="listbox" aria-label="Bookmarks"></ul>
+        <div id="empty-state" class="empty-state" hidden>
+          <div class="empty-glyph" aria-hidden="true">
+            <svg viewBox="0 0 32 32">
+              <path d="M7.5 5.5h11a4 4 0 0 1 4 4v16l-7.5-4.4-7.5 4.4z" />
+              <path d="m21 19 5 5m0-5-5 5" />
+            </svg>
+          </div>
+          <h2>No bookmark in sight</h2>
+          <p>Try a title, website, URL, or folder name.</p>
+        </div>
+      </section>
+
+    </main>
+
+    <template id="result-template">
+      <li class="result" role="option" aria-selected="false">
+        <div class="site-glyph" aria-hidden="true"></div>
+        <div class="result-copy">
+          <div class="title-row">
+            <p class="result-title"></p>
+            <span class="result-domain"></span>
+          </div>
+          <p class="result-path"></p>
+        </div>
+        <svg class="open-icon" viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M7 13 13 7m-5 0h5v5" />
+        </svg>
+      </li>
+    </template>
+
+    <script src="search-engine.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

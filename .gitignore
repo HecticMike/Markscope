@@ -1,0 +1,21 @@
+
+# --- common (added for GitHub) ---
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vs/
+.idea/
+~$*
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv*/
+venv/
+*.egg-info/
+# Node
+node_modules/
+# Old copies kept locally (git history replaces them)
+z_Old/
+
